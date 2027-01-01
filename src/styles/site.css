@@ -28,6 +28,8 @@
 :root,
 :root[data-theme="light"],
 ::backdrop {
+  /* The footer ends the page. */
+  --sl-main-pad: 0;
   --sl-font: var(--sans);
   --sl-font-mono: var(--mono);
   --sl-color-white: var(--ink);

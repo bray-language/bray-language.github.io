@@ -70,14 +70,16 @@ const columns = [
       ))
     }
   </div>
-  <p class="rights">
-    &copy; 2027 The Bray authors. The guides, the specification and the code of this website are open source. The logo
-    and the other text are not, so please don't use them in your own project.
-  </p>
-  <p>No cookies, no tracking. Only the donkey is watching.</p>
-  <p>
-    The docs are from <a href={`${REPOSITORY}/tree/${docs.commit}`}>Bray's source at {docs.commit.slice(0, 8)}</a>.
-  </p>
+  <div class="rights">
+    <p>
+      &copy; 2027 The Bray team. The guides, the specification and the code of this website are open source. The logo
+      and the other text are not, so please don't use them in your own project.
+    </p>
+    <p>No cookies, no tracking. Only the donkey is watching.</p>
+    <p>
+      The docs are from <a href={`${REPOSITORY}/tree/${docs.commit}`}>Bray's source at {docs.commit.slice(0, 8)}</a>.
+    </p>
+  </div>
 </footer>
 
 <style>
@@ -117,13 +119,17 @@ const columns = [
     list-style: none;
   }
 
-  footer > p {
-    max-width: 39em;
-    margin: 18px 0 0;
+  .rights {
+    margin-top: 52px;
+    font-size: 15px;
+    line-height: 24px;
+    text-align: center;
   }
 
-  footer > .rights {
-    margin-top: 44px;
+  .rights p {
+    max-width: 44em;
+    margin: 12px auto 0;
+    text-wrap: balance;
   }
 
   @media (max-width: 700px) {

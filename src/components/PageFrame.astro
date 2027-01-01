@@ -12,16 +12,17 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 <style>
   .site {
+    /* The content is at most 1400 pixels wide, with its padding. The page itself fills the window, so that it can cut off
+       the bands at the edges. */
+    --edge: clamp(20px, 3.8vw, 52px);
     isolation: isolate;
     overflow-x: clip;
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
     column-gap: 52px;
     box-sizing: border-box;
-    max-width: 1400px;
     min-height: 100vh;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 3.8vw, 52px);
+    padding: 0 max(var(--edge), calc((100% - 1400px) / 2 + var(--edge)));
   }
 
   .docs {
