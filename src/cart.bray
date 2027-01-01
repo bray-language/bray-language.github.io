@@ -1,0 +1,45 @@
+module app;
+
+using std.io;
+
+struct Cart
+{
+    mut sacks: usize;
+}
+
+func load(pos cart: &mut Cart, amount: usize)
+    requires(cart.sacks <= 10, amount <= 10 - cart.sacks)
+    ensures(cart.sacks == old.cart.sacks + amount)
+{
+    cart.sacks += amount;
+}
+
+async func weigh(pos cart: &Cart) -> usize
+{
+    return cart.sacks * 25;
+}
+
+async func main()
+{
+    let mut cart: Cart =
+    {
+        sacks = 0,
+    };
+
+    load(&mut cart, amount = 3);
+    load(&mut cart, amount = 8);
+
+    let weighing: Task<usize> = weigh(&cart).start();
+    let weight: usize = try await weighing.join();
+
+    let verdict: string = if weight > 200
+    {
+        yield "The donkey refuses";
+    }
+    else
+    {
+        yield "The donkey considers it";
+    };
+
+    std.io.print_line(f"{weight} kg. {verdict}");
+}

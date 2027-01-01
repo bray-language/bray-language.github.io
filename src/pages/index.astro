@@ -1,0 +1,65 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Program from "../components/Program.astro";
+import { GUIDE, REPOSITORY, SPECIFICATION } from "../menu.mjs";
+
+const title = "The Bray Programming Language";
+---
+
+<StarlightPage
+  frontmatter={{
+    title,
+    template: "splash",
+    hero: { title: "The Bray<br>Programming<br>Language" },
+    head: [{ tag: "title", content: title }],
+  }}
+>
+  <p>
+    Bray is a compiled systems programming language with ownership and borrowing instead of a garbage collector. It
+    follows one idea: nothing important happens by accident.
+  </p>
+  <p>
+    Learn it with <a href={GUIDE}>Bray for Rust developers</a>, look something up in{" "}
+    the <a href={SPECIFICATION}>specification</a>, or <a href={`${REPOSITORY}#try-it`}>build it yourself</a>.
+  </p>
+  <section class="band" aria-labelledby="program">
+    <h2 class="head" id="program">Bray in one program</h2>
+    <p>
+      This is a whole program. <span class="mark">The marked parts</span> are decisions that somebody wrote down: what may
+      change, what a function needs, and what it promises. The program also has a mistake in it, and Bray has noticed.
+    </p>
+    <Program />
+  </section>
+  <section aria-labelledby="today">
+    <h2 class="head" id="today">Where Bray is today</h2>
+    <p>
+      Bray is at version 0.0.0, and it means every one of those zeros. There is no release yet, and any change can break
+      your programs. This site is a draft too. Bray runs on Linux and Windows, and on Macs with an Apple chip. The compiler
+      is free software under the AGPL. Programs that you build with it can have any license you like.
+    </p>
+    <p>Bray has no plans to take over the world. A corner of it will do.</p>
+  </section>
+</StarlightPage>
+
+<style>
+  section {
+    margin: 60px 0 0;
+    padding: 56px 0 60px;
+  }
+
+  section + section {
+    margin: 0;
+  }
+
+  section > * {
+    margin: 0 0 18px;
+  }
+
+  section > p:last-child {
+    margin-bottom: 0;
+  }
+
+  section > p {
+    max-width: 39em;
+  }
+</style>

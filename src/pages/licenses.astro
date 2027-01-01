@@ -1,0 +1,35 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import fs from "node:fs";
+
+// The texts come from the installed packages, so they always belong to the versions that the site uses.
+const WORK = [
+  { name: "Atkinson Hyperlegible Next", use: "the font of the text", file: "@fontsource-variable/atkinson-hyperlegible-next/LICENSE" },
+  { name: "Atkinson Hyperlegible Mono", use: "the font of the code", file: "@fontsource/atkinson-hyperlegible-mono/LICENSE" },
+  { name: "Saira", use: "the font of the titles", file: "@fontsource/saira-semi-condensed/LICENSE" },
+  { name: "Astro", use: "builds the site", file: "astro/LICENSE" },
+  { name: "Starlight", use: "turns the docs into pages", file: "@astrojs/starlight/LICENSE" },
+  { name: "Pagefind", use: "the search", file: "pagefind/LICENSE/LICENSE" },
+].map((work) => ({ ...work, text: fs.readFileSync(`node_modules/${work.file}`, "utf8") }));
+---
+
+<StarlightPage frontmatter={{ title: "This website's licenses", template: "splash", editUrl: false }}>
+  <p>
+    The <a href="/terms/">terms of use</a> say what you may copy from this website. It also contains the work of others,
+    and these licenses apply to that.
+  </p>
+  <ul>
+    {
+      WORK.map(({ name, use, text }) => (
+        <li>
+          <details>
+            <summary>
+              {name}, {use}
+            </summary>
+            <pre set:text={text} />
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</StarlightPage>

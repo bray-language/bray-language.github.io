@@ -1,0 +1,143 @@
+/* Every gray has the same slight touch of yellow. Hay yellow marks decisions in Bray code, and nothing else. */
+:root {
+  --paper: #1e1d1a;
+  --band: #2b2a27;
+  --menu: #3c3b38;
+  --ink: #f1f0ec;
+  --quiet: #999894;
+  --keyword: #acaba7;
+  --hay: #f6d04d;
+  --on-hay: #161512;
+  --sans: "Atkinson Hyperlegible Next Variable", Verdana, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", Menlo, Consolas, monospace;
+  --wide: "Saira Semi Condensed", Impact, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --paper: #fefdfa;
+  --band: #f0efeb;
+  --menu: #dddcd8;
+  --ink: #161512;
+  --quiet: #6b6b67;
+  --keyword: #5c5c58;
+  color-scheme: light;
+}
+
+/* Starlight's own parts, such as the search window, take their colors from these. */
+:root,
+:root[data-theme="light"],
+::backdrop {
+  --sl-font: var(--sans);
+  --sl-font-mono: var(--mono);
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--quiet);
+  --sl-color-gray-4: var(--quiet);
+  --sl-color-gray-5: var(--quiet);
+  --sl-color-gray-6: var(--band);
+  --sl-color-gray-7: var(--band);
+  --sl-color-black: var(--paper);
+  --sl-color-accent: var(--ink);
+  --sl-color-accent-high: var(--ink);
+  --sl-color-accent-low: var(--menu);
+}
+
+/* A link to a place on the page leaves room for the menu. */
+html {
+  scroll-padding-top: 84px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:is(a, button, input, summary):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* A background that reaches both edges of the window, for content that doesn't. */
+.band {
+  position: relative;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  background: var(--band);
+}
+
+.head {
+  font-family: var(--wide);
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.mark {
+  background: var(--hay);
+}
+
+/* The colors of single words stand in their style attributes. */
+.mark,
+.mark span {
+  color: var(--on-hay) !important;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  font-size: 16px;
+  line-height: 27px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+pre .line {
+  display: block;
+  padding-left: var(--indent);
+  text-indent: calc(-1 * var(--indent));
+}
+
+@media (max-width: 700px) {
+  .head {
+    font-size: 34px;
+  }
+
+  pre {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}

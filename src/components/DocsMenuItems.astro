@@ -1,0 +1,72 @@
+---
+interface Item {
+  slug: string;
+  label: string;
+  items?: Item[];
+}
+
+interface Props {
+  items: Item[];
+  numbered?: boolean;
+}
+
+const { items, numbered } = Astro.props;
+const { id, toc } = Astro.locals.starlightRoute;
+const List = numbered ? "ol" : "ul";
+
+// Starlight puts a link to the top of the page before the headings.
+const headings = toc?.items.slice(1) ?? [];
+---
+
+<List>
+  {
+    items.map((item) => (
+      <li>
+        <a href={`/${item.slug}/`} aria-current={item.slug === id ? "page" : undefined}>
+          {item.label}
+        </a>
+        {item.slug === id && headings.length > 0 && (
+          <ul>
+            {headings.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {item.items && id.startsWith(item.slug) && <Astro.self items={item.items} />}
+      </li>
+    ))
+  }
+</List>
+
+<style>
+  ul,
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol {
+    padding-left: 1.3em;
+    list-style: decimal;
+  }
+
+  li > ul {
+    margin-top: 9px;
+    padding-left: 1.3em;
+  }
+
+  ol > li > ul {
+    padding-left: 0;
+  }
+
+  [aria-current] {
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+// Dark mode is the default, whatever the system prefers. This runs before the page is drawn, so that it never flashes.
+---
+
+<script is:inline>
+  try {
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.dataset.theme = "light";
+    }
+  } catch {
+    // The browser doesn't let the site read its storage, so the page stays dark.
+  }
+</script>

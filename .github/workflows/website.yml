@@ -1,0 +1,52 @@
+name: Website
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+  # The docs change in the Bray repository, so the site is also built without a change here.
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the docs
+        uses: actions/checkout@v7
+        with:
+          repository: bray-language/bray
+          path: bray
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run import -- bray
+      - run: npm run build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    # A newer build waits until the running one is online, so that a half-finished site never appears.
+    concurrency:
+      group: pages
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

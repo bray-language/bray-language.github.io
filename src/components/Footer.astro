@@ -1,0 +1,134 @@
+---
+import docs from "../imported/docs.json";
+import { GUIDE, REPOSITORY, SPECIFICATION, sectionOf } from "../menu.mjs";
+
+const { editUrl, entry, id, pagination } = Astro.locals.starlightRoute;
+const section = sectionOf(id);
+const next = pagination.next && section && pagination.next.href.startsWith(`/${section.folder}/`) && pagination.next;
+
+const columns = [
+  {
+    label: "Learn",
+    links: [
+      ["Bray for Rust developers", GUIDE],
+      ["Language specification", SPECIFICATION],
+      ["Build and install Bray", `${REPOSITORY}#try-it`],
+    ],
+  },
+  {
+    label: "Get in touch",
+    links: [
+      ["Ask a question", `${REPOSITORY}/discussions`],
+      ["Report a bug", `${REPOSITORY}/issues/new/choose`],
+      ["Report a security problem", `${REPOSITORY}/blob/develop/SECURITY.md`],
+      ["Contribute", `${REPOSITORY}/blob/develop/CONTRIBUTING.md`],
+      ["braybdfl@gmail.com", "mailto:braybdfl@gmail.com"],
+    ],
+  },
+  {
+    label: "Terms and privacy",
+    links: [
+      ["Terms of use", "/terms/"],
+      ["Privacy", "/privacy/"],
+      ["Bray's license", `${REPOSITORY}/blob/develop/LICENSE`],
+      ["This website's licenses", "/licenses/"],
+    ],
+  },
+];
+---
+
+{
+  !entry.data.hero && (
+    <div class="after">
+      {next && (
+        <p>
+          Next: <a href={next.href}>{next.label}</a>
+        </p>
+      )}
+      {editUrl && (
+        <p>
+          <a href={editUrl}>Edit this page</a>
+        </p>
+      )}
+    </div>
+  )
+}
+<footer class="band">
+  <div class="columns">
+    {
+      columns.map(({ label, links }) => (
+        <div>
+          <p class="label">{label}</p>
+          <ul>
+            {links.map(([text, href]) => (
+              <li>
+                <a href={href}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="rights">
+    &copy; 2027 The Bray authors. The guides, the specification and the code of this website are open source. The logo
+    and the other text are not, so please don't use them in your own project.
+  </p>
+  <p>No cookies, no tracking. Only the donkey is watching.</p>
+  <p>
+    The docs are from <a href={`${REPOSITORY}/tree/${docs.commit}`}>Bray's source at {docs.commit.slice(0, 8)}</a>.
+  </p>
+</footer>
+
+<style>
+  .after {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 9px 36px;
+    padding: 52px 0 60px;
+  }
+
+  .after p {
+    margin: 0;
+  }
+
+  footer {
+    padding: 52px 0 60px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 36px;
+  }
+
+  .label {
+    margin: 0 0 9px;
+    font-weight: 700;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  footer > p {
+    max-width: 39em;
+    margin: 18px 0 0;
+  }
+
+  footer > .rights {
+    margin-top: 44px;
+  }
+
+  @media (max-width: 700px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
