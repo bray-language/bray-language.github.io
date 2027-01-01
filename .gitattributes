@@ -1,0 +1,2 @@
+# Git for Windows must not change the line endings, because the site shows some of these files.
+* text=auto eol=lf

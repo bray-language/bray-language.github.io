@@ -14,7 +14,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    # The site is published from Linux. Windows shows that contributors can build it there.
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - name: Get the docs
@@ -29,7 +33,7 @@ jobs:
       - run: npm ci
       - run: npm run import -- bray
       - run: npm run build
-      - if: github.event_name != 'pull_request'
+      - if: github.event_name != 'pull_request' && matrix.os == 'ubuntu-24.04'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist

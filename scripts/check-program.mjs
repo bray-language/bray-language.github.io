@@ -1,6 +1,6 @@
 // Compares the answers that the landing page shows with the answers of a real Bray toolchain.
 //
-//   npm run check-program -- path/to/bray
+//   npm run check-program [-- path/to/bray]
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -8,7 +8,8 @@ import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import { START, answer } from "../src/cart.mjs";
 
-const bray = path.resolve(process.argv[2] ?? "bray");
+// Without a path, this is the Bray that the shell would find.
+const bray = process.argv[2] ? path.resolve(process.argv[2]) : "bray";
 const program = fs.readFileSync("src/cart.bray", "utf8");
 const line = `amount = ${START});`;
 
