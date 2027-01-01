@@ -30,7 +30,7 @@ export default defineConfig({
       sidebar: docs.sections.map(({ label, items }) => ({ label, items: items.map(sidebarItem) })),
       components: {
         ContentPanel: component("ContentPanel"),
-        Footer: component("Footer"),
+        Footer: component("PageEnd"),
         Header: component("Menu"),
         Hero: component("Hero"),
         MarkdownContent: component("MarkdownContent"),

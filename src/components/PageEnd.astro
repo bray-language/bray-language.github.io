@@ -1,0 +1,39 @@
+---
+// Stands below the text of a page. The footer of the site follows later, across the whole page.
+import { sectionOf } from "../menu.mjs";
+
+const { editUrl, entry, id, pagination } = Astro.locals.starlightRoute;
+const section = sectionOf(id);
+const next = pagination.next && section && pagination.next.href.startsWith(`/${section.folder}/`) && pagination.next;
+---
+
+{
+  !entry.data.hero && (
+    <div class="after">
+      {next && (
+        <p>
+          Next: <a href={next.href}>{next.label}</a>
+        </p>
+      )}
+      {editUrl && (
+        <p>
+          <a href={editUrl}>Edit this page</a>
+        </p>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .after {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 9px 36px;
+    padding: 52px 0 60px;
+  }
+
+  .after p {
+    margin: 0;
+  }
+</style>
