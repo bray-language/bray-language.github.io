@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+
+# Written by `npm run import`
+/src/imported/
+/src/content/docs/guides/
+/src/content/docs/language/
+/src/content/docs/tools/
+/public/language/
+/bray/

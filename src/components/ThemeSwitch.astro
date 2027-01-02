@@ -1,0 +1,86 @@
+<div class="theme">
+  <button type="button" id="theme-switch" aria-label="Light mode">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
+    </svg>
+    <span class="label to-light">Light mode</span>
+    <span class="label to-dark">Dark mode</span>
+  </button>
+  <span class="warning">Flashbang warning. Cover your eyes.</span>
+</div>
+
+<script>
+  const button = document.getElementById("theme-switch")!;
+  const root = document.documentElement;
+  const name = () => button.setAttribute("aria-label", root.dataset.theme === "light" ? "Dark mode" : "Light mode");
+
+  name();
+  button.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    name();
+
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      // The browser doesn't let the site write to its storage, so the choice lasts until the next page.
+    }
+  });
+</script>
+
+<style>
+  .theme {
+    position: relative;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 24px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  svg {
+    display: block;
+  }
+
+  .to-dark,
+  :global([data-theme="light"]) .to-light {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .to-dark {
+    display: inline;
+  }
+
+  .warning {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 44px;
+    z-index: 3;
+    white-space: nowrap;
+    padding: 0 12px;
+    line-height: 36px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  :global([data-theme="dark"]) button:is(:hover, :focus-visible) + .warning {
+    display: block;
+  }
+
+  @media (max-width: 700px) {
+    .label,
+    :global([data-theme="light"]) .to-dark {
+      display: none;
+    }
+  }
+</style>

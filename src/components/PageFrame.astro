@@ -1,0 +1,85 @@
+---
+import DocsMenu from "./DocsMenu.astro";
+import Donkey from "./Donkey.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="site">
+  <slot name="header" />
+  <div class:list={["page", { docs: hasSidebar }]}>
+    <div class="donkey"><a href="/" aria-label="Start page"><Donkey /></a></div>
+    {hasSidebar && <div class="contents"><slot name="sidebar" /></div>}
+    <div class="column">
+      {hasSidebar && <DocsMenu folded />}
+      <slot />
+    </div>
+  </div>
+  <SiteFooter />
+</div>
+
+<style>
+  .site {
+    /* The content is at most 1400 pixels wide, with its padding. The page itself fills the window, so that it can cut off
+       the bands at the edges. */
+    --edge: clamp(20px, 3.8vw, 52px);
+    isolation: isolate;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 0 max(var(--edge), calc((100% - 1400px) / 2 + var(--edge)));
+  }
+
+  /* The footer stands at the bottom of the window when the page is short. */
+  .page {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 52px;
+  }
+
+  .docs {
+    grid-template-columns: 110px 250px minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  /* The donkey starts below the menu and stays there. */
+  .donkey {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    margin: 32px 0;
+    z-index: 3;
+  }
+
+  .contents {
+    padding: 44px 0 60px;
+  }
+
+  @media (max-width: 1100px) {
+    .page {
+      grid-template-columns: 140px minmax(0, 1fr);
+    }
+
+    .docs {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .contents {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .page {
+      display: block;
+    }
+
+    .donkey {
+      display: none;
+    }
+  }
+</style>

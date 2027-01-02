@@ -1,0 +1,21 @@
+---
+const { hero } = Astro.locals.starlightRoute.entry.data;
+---
+
+<h1 id="_top" set:html={hero!.title} />
+
+<style>
+  h1 {
+    margin: 44px 0 40px;
+    font-family: var(--wide);
+    font-weight: 900;
+    font-size: 88px;
+    line-height: 1.07;
+  }
+
+  @media (max-width: 700px) {
+    h1 {
+      font-size: 52px;
+    }
+  }
+</style>

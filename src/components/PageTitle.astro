@@ -1,0 +1,18 @@
+---
+// Starlight links its "skip to content" link to this name.
+
+const { entry } = Astro.locals.starlightRoute;
+---
+
+<p class="draft">Bray isn't released yet, and this site is a draft. <a href="/#today">Where Bray is today</a></p>
+<h1 class="head" id="_top">{entry.data.title}</h1>
+
+<style>
+  .draft {
+    margin: 40px 0 0;
+  }
+
+  h1 {
+    margin: 27px 0 24px;
+  }
+</style>

@@ -1,0 +1,23 @@
+{
+  "name": "bray-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "import": "node scripts/import-bray.mjs",
+    "check-program": "node scripts/check-program.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.4",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.1",
+    "@fontsource/atkinson-hyperlegible-mono": "6.0.1",
+    "@fontsource/saira-semi-condensed": "6.0.1",
+    "astro": "7.5.8"
+  }
+}

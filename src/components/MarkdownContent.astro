@@ -1,0 +1,89 @@
+<div class="prose"><slot /></div>
+
+<style is:global>
+  .prose > * {
+    margin: 18px 0 0;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose > * > :is(p, ul, ol, pre) {
+    margin: 9px 0 0;
+  }
+
+  .prose > :is(p, ul, ol, blockquote) {
+    max-width: 39em;
+  }
+
+  /* Headings separate the parts of a page, so the lines between them aren't needed. */
+  .prose hr {
+    display: none;
+  }
+
+  .prose > :is(h2, h3, h4, h5, h6) {
+    margin-top: 44px;
+    font-size: 17px;
+    line-height: 27px;
+    font-weight: 700;
+  }
+
+  .prose > :is(h2, h3, h4, h5, h6) + * {
+    margin-top: 10px;
+  }
+
+  /* Only a few pages have a second level, so it doesn't need a size of its own. */
+  .prose > :is(h3, h4, h5, h6) {
+    font-style: italic;
+  }
+
+  /* The code itself lines up with the text. */
+  .prose > pre {
+    margin: 22px 0 22px calc(-1 * var(--snippet-padding));
+  }
+
+  .prose > pre + * {
+    margin-top: 0;
+  }
+
+  .prose > pre + :is(h2, h3, h4, h5, h6) {
+    margin-top: 44px;
+  }
+
+  .prose :is(ul, ol) {
+    padding-left: 1.3em;
+  }
+
+  .prose li + li {
+    margin-top: 9px;
+  }
+
+  .prose blockquote {
+    margin-inline: 0;
+    padding-left: 1.3em;
+    border-left: 3px solid var(--quiet);
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .prose :is(th, td) {
+    min-width: 7em;
+    padding: 9px 24px 9px 0;
+    border-bottom: 1px solid var(--quiet);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* On a phone, the background reaches both edges, so the code keeps the width of the text. */
+  @media (max-width: 700px) {
+    .prose > pre {
+      margin-inline: calc(-1 * var(--edge));
+      padding-inline: var(--edge);
+    }
+  }
+</style>

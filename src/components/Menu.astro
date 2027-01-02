@@ -1,0 +1,192 @@
+---
+import Search from "@astrojs/starlight/components/Search.astro";
+import { GUIDE, REPOSITORY, SPECIFICATION, TOOLS, sectionOf } from "../menu.mjs";
+import Donkey from "./Donkey.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
+
+const { id } = Astro.locals.starlightRoute;
+const current = sectionOf(id)?.folder.split("/")[0];
+
+const links = [
+  { label: "Guide", href: GUIDE, folder: "guides" },
+  { label: "Specification", href: SPECIFICATION, folder: "language" },
+  { label: "Tools", href: TOOLS, folder: "tools" },
+  { label: "Source", href: REPOSITORY },
+];
+---
+
+<nav class="menu" id="menu" aria-label="Main">
+  <a class="home" href="/" aria-label="Start page"><Donkey /></a>
+  {
+    links.map(({ label, href, folder }) => (
+      <a class:list={{ source: !folder }} href={href} aria-current={folder && folder === current ? "true" : undefined}>
+        {label}
+      </a>
+    ))
+  }
+  <div class="search"><Search /></div>
+  <ThemeSwitch />
+</nav>
+
+<script>
+  // The menu leaves when the reader scrolls down and comes back when they scroll up.
+  const menu = document.getElementById("menu")!;
+  let last = scrollY;
+
+  addEventListener(
+    "scroll",
+    () => {
+      const top = scrollY <= 60;
+
+      if (top || Math.abs(scrollY - last) >= 6) {
+        menu.classList.toggle("away", !top && scrollY > last);
+        last = scrollY;
+      }
+    },
+    { passive: true },
+  );
+</script>
+
+<style>
+  .menu {
+    display: flex;
+    column-gap: 28px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 8px 0;
+    line-height: 44px;
+    transition: transform 0.16s;
+  }
+
+  .menu::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vw;
+    z-index: -1;
+    background: var(--menu);
+  }
+
+  .away:not(:focus-within) {
+    transform: translateY(-101%);
+  }
+
+  [aria-current] {
+    font-weight: 700;
+  }
+
+  .home {
+    display: none;
+  }
+
+  .search {
+    display: flex;
+    margin-left: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .menu {
+      align-items: center;
+      column-gap: clamp(8px, 3.2vw, 14px);
+      padding: 2px 0;
+      font-size: 16px;
+    }
+
+    .home {
+      display: block;
+      width: 26px;
+      margin-right: auto;
+    }
+
+    .search {
+      margin: 0;
+    }
+  }
+
+  /* The footer links to the source too. */
+  @media (max-width: 420px) {
+    .source {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  #menu [data-open-modal] {
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    max-width: none;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  #menu [data-open-modal] > svg,
+  #menu [data-open-modal] > kbd {
+    display: none !important;
+  }
+
+  /* The line that an empty field would have. The button opens the search window. */
+  #menu [data-open-modal]::after {
+    content: "";
+    width: 190px;
+    height: 32px;
+    box-sizing: border-box;
+    border-bottom: 2px solid currentColor;
+  }
+
+  @media (max-width: 1100px) {
+    #menu [data-open-modal]::after {
+      width: 90px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    #menu [data-open-modal] > svg {
+      display: block !important;
+      width: 20px;
+      height: 20px;
+    }
+
+    #menu [data-open-modal] > span,
+    #menu [data-open-modal]::after {
+      display: none;
+    }
+  }
+
+  #menu dialog {
+    border: 0;
+    border-radius: 0;
+    background: var(--band);
+    color: var(--ink);
+    box-shadow: none;
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  #menu dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: none;
+  }
+
+  #starlight__search {
+    --pagefind-ui-border-radius: 0;
+    --sl-search-corners: 0;
+  }
+
+  #starlight__search mark {
+    color: inherit;
+    font-weight: 700;
+  }
+</style>
