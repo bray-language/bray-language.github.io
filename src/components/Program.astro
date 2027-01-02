@@ -3,7 +3,7 @@
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import program from "../cart.bray?raw";
 import { START, answer } from "../cart.mjs";
-import { shikiConfig } from "../code.mjs";
+import { markedShikiConfig } from "../code.mjs";
 
 const NOTES = [
   { lines: [1, 3] },
@@ -22,14 +22,14 @@ const NOTES = [
   },
 ];
 
-const processor = await createMarkdownProcessor({ shikiConfig });
+const processor = await createMarkdownProcessor({ shikiConfig: markedShikiConfig });
 const { code } = await processor.render(`\`\`\`bray\n${program}\`\`\``);
 const lines = code.split(/(?=<span class="line")/).slice(1);
 
 const field = `<input id="amount" type="number" min="0" max="99" value="${START}" aria-label="Number of sacks to load" aria-describedby="error">`;
 const [before, after] = lines[29].split(`${START})`);
 // The wavy line starts at the call, so the indentation stays in front of it.
-lines[29] = before.replace(/(<span[^>]*>)( +)(load)/, '$2<span class="wrong">$1$3') + `</span></span><span>${field})${after}`;
+lines[29] = before.replace(/(<span[^>]*>)( +)(.)<\/span><\/span>\1/, '$2</span><span class="wrong">$1$3') + `</span></span><span>${field})${after}`;
 
 const { error } = answer(String(START))!;
 ---
