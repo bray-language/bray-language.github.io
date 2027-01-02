@@ -1,4 +1,4 @@
-/* Every gray has the same slight touch of yellow. Hay yellow marks decisions in Bray code, and nothing else. */
+/* Every gray has the same slight touch of yellow. Hay yellow marks decisions in the program of the landing page, and nothing else. */
 :root {
   --paper: #1e1d1a;
   --band: #2b2a27;
@@ -139,8 +139,8 @@ pre .line {
   text-indent: calc(-1 * var(--indent));
 }
 
-pre .arrow {
-  white-space: nowrap;
+pre .together {
+  white-space: pre;
 }
 
 @media (max-width: 700px) {
