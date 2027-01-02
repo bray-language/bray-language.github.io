@@ -1,12 +1,13 @@
 ---
 import docs from "../imported/docs.json";
-import { GUIDE, REPOSITORY, SPECIFICATION } from "../menu.mjs";
+import { LEARN_BRAY, REPOSITORY, RUST_GUIDE, SPECIFICATION } from "../menu.mjs";
 
 const columns = [
   {
     label: "Learn",
     links: [
-      ["Bray for Rust developers", GUIDE],
+      [LEARN_BRAY.label, LEARN_BRAY.href],
+      [RUST_GUIDE.label, RUST_GUIDE.href],
       ["Language specification", SPECIFICATION],
       ["Build and install Bray", `${REPOSITORY}#try-it`],
     ],

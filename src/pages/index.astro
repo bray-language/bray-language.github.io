@@ -1,7 +1,7 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Program from "../components/Program.astro";
-import { GUIDE, REPOSITORY, SPECIFICATION } from "../menu.mjs";
+import { LEARN, REPOSITORY, SPECIFICATION } from "../menu.mjs";
 
 const title = "The Bray Programming Language";
 ---
@@ -19,7 +19,7 @@ const title = "The Bray Programming Language";
     follows one idea: nothing important happens by accident.
   </p>
   <p>
-    Learn it with <a href={GUIDE}>Bray for Rust developers</a>, look something up in{" "}
+    <a href={LEARN}>Learn it</a> with one of two guides, look something up in{" "}
     the <a href={SPECIFICATION}>specification</a>, or <a href={`${REPOSITORY}#try-it`}>build it yourself</a>.
   </p>
   <section class="band" aria-labelledby="program">

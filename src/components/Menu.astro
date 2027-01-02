@@ -1,14 +1,14 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
-import { GUIDE, REPOSITORY, SPECIFICATION, TOOLS, sectionOf } from "../menu.mjs";
+import { LEARN, REPOSITORY, SPECIFICATION, TOOLS, sectionOf } from "../menu.mjs";
 import Donkey from "./Donkey.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 const { id } = Astro.locals.starlightRoute;
-const current = sectionOf(id)?.folder.split("/")[0];
+const current = Astro.url.pathname === LEARN ? "guides" : sectionOf(id)?.folder.split("/")[0];
 
 const links = [
-  { label: "Guide", href: GUIDE, folder: "guides" },
+  { label: "Learn", href: LEARN, folder: "guides" },
   { label: "Specification", href: SPECIFICATION, folder: "language" },
   { label: "Tools", href: TOOLS, folder: "tools" },
   { label: "Source", href: REPOSITORY },
