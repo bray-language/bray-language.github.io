@@ -1,0 +1,105 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { LEARN_BRAY, RUST_GUIDE, SPECIFICATION } from "../menu.mjs";
+
+const guides = [
+  {
+    ...LEARN_BRAY,
+    reader: "You've programmed before, in any language.",
+    text: `It starts with a single line of text and ends with a donkey that runs a delivery business. On the way, it
+      explains what other languages do behind your back, such as cleaning up your memory.`,
+  },
+  {
+    ...RUST_GUIDE,
+    reader: "You know Rust, and you'd like to skip the basics.",
+    text: `It's shorter, because you've already had your arguments with a borrow checker. It shows what Bray does
+      differently, and why.`,
+  },
+];
+---
+
+<StarlightPage frontmatter={{ title: "Two ways to learn Bray", template: "splash", editUrl: false }}>
+  <p>Pick the guide that sounds like you.</p>
+  <div class="guides">
+    {
+      guides.map(({ label, href, parts, reader, text }) => (
+        <article>
+          <h2>
+            <a href={href}>{label}</a>
+          </h2>
+          <p class="reader">{reader}</p>
+          <p>{text}</p>
+          <p class="parts">{parts} parts</p>
+        </article>
+      ))
+    }
+  </div>
+  <p>
+    If you're looking for the exact rules instead, they're in the <a href={SPECIFICATION}>specification</a>. It has no
+    donkey.
+  </p>
+</StarlightPage>
+
+<style>
+  .guides {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin: 32px 0 36px;
+  }
+
+  /* The link of the title covers the whole card. */
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 30px 26px;
+    background: var(--band);
+  }
+
+  article:hover {
+    background: var(--menu);
+  }
+
+  article:focus-within {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  article > * {
+    margin: 0;
+  }
+
+  h2 {
+    font-family: var(--wide);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h2 a:focus-visible {
+    outline: none;
+  }
+
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .reader {
+    font-weight: 700;
+  }
+
+  article > .parts {
+    margin-top: auto;
+  }
+
+  @media (max-width: 900px) {
+    .guides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

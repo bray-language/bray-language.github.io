@@ -11,6 +11,7 @@ import path from "node:path";
 const REPOSITORY = "https://github.com/bray-language/bray";
 
 const SECTIONS = [
+  { label: "Learn Bray", folder: "guides/learn-bray", numbered: true, entries: byFileName },
   { label: "Bray for Rust developers", folder: "guides/bray-for-rust-developers", numbered: true, entries: byFileName },
   { label: "Specification", folder: "language", numbered: false, entries: fromContentsLists },
   { label: "Tools", folder: "tools", numbered: false, entries: byFileName },
