@@ -38,8 +38,17 @@
     font-style: italic;
   }
 
+  /* The code itself lines up with the text. */
   .prose > pre {
-    margin: 26px 0 8px;
+    margin: 22px 0 22px calc(-1 * var(--snippet-padding));
+  }
+
+  .prose > pre + * {
+    margin-top: 0;
+  }
+
+  .prose > pre + :is(h2, h3, h4, h5, h6) {
+    margin-top: 44px;
   }
 
   .prose :is(ul, ol) {
@@ -68,5 +77,13 @@
     border-bottom: 1px solid var(--quiet);
     text-align: left;
     vertical-align: top;
+  }
+
+  /* On a phone, the background reaches both edges, so the code keeps the width of the text. */
+  @media (max-width: 700px) {
+    .prose > pre {
+      margin-inline: calc(-1 * var(--edge));
+      padding-inline: var(--edge);
+    }
   }
 </style>

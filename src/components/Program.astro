@@ -94,17 +94,49 @@ const { error } = answer(String(START))!;
 
 <style is:global>
   .program {
-    display: flex;
-    flex-direction: column;
-    gap: 27px;
-    margin-top: 44px;
+    container-type: inline-size;
+    margin-top: 36px;
   }
 
-  .program .row {
-    display: grid;
-    grid-template-columns: minmax(0, 630px) minmax(0, 1fr);
-    column-gap: 36px;
-    align-items: start;
+  /* The notes need room beside the code. Where there is too little, they stand between its parts. */
+  .program .row > div {
+    margin-left: calc(-1 * var(--snippet-padding));
+    padding: 18px var(--snippet-padding);
+    background: var(--snippet);
+  }
+
+  .program pre {
+    padding: 0;
+    background: none;
+  }
+
+  .program .row > p {
+    margin: 18px 0 27px;
+  }
+
+  @container (min-width: 850px) {
+    .program .row {
+      display: grid;
+      grid-template-columns: 652px minmax(0, 1fr);
+      column-gap: 30px;
+    }
+
+    /* The background is one piece, from the first line to the last. */
+    .program .row > div {
+      padding-block: 0 27px;
+    }
+
+    .program .row:first-child > div {
+      padding-top: 18px;
+    }
+
+    .program .row:last-child > div {
+      padding-bottom: 18px;
+    }
+
+    .program .row > p {
+      margin: 0;
+    }
   }
 
   .program p {
@@ -170,14 +202,12 @@ const { error } = answer(String(START))!;
     font-family: var(--mono);
   }
 
-  @media (max-width: 1100px) {
-    .program .row {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 10px;
-    }
-  }
-
   @media (max-width: 700px) {
+    .program .row > div {
+      margin-inline: calc(-1 * var(--edge));
+      padding-inline: var(--edge);
+    }
+
     .program input {
       width: 38px;
     }

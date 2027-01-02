@@ -10,6 +10,9 @@
   --on-hay: #161512;
   --sans: "Atkinson Hyperlegible Next Variable", Verdana, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", Menlo, Consolas, monospace;
+  /* Code stands out from the page, and from a band the other way around. */
+  --snippet: var(--band);
+  --snippet-padding: 22px;
   --wide: "Saira Semi Condensed", Impact, sans-serif;
   color-scheme: dark;
 }
@@ -76,6 +79,7 @@ a:hover {
 
 /* A background that reaches both edges of the window, for content that doesn't. */
 .band {
+  --snippet: var(--paper);
   position: relative;
 }
 
@@ -117,6 +121,8 @@ code {
 
 pre {
   margin: 0;
+  padding: 18px var(--snippet-padding);
+  background: var(--snippet);
   font-size: 16px;
   line-height: 27px;
   white-space: pre-wrap;
@@ -131,6 +137,10 @@ pre .line {
   display: block;
   padding-left: var(--indent);
   text-indent: calc(-1 * var(--indent));
+}
+
+pre .arrow {
+  white-space: nowrap;
 }
 
 @media (max-width: 700px) {

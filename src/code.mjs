@@ -10,7 +10,7 @@ const theme = {
   name: "bray",
   type: "dark",
   fg: "var(--ink)",
-  bg: "transparent",
+  bg: "var(--snippet)",
   settings: [
     { scope: ["keyword", "storage"], settings: { foreground: "var(--keyword)" } },
     { scope: ["keyword.operator", "storage.type.numeric"], settings: { foreground: "var(--ink)" } },
@@ -64,6 +64,16 @@ function closing(code, start) {
 /** Makes each line a block of its own. A line that doesn't fit wraps, and the rest of it is indented further. */
 const wrapLines = {
   name: "wrap-lines",
+  span(node) {
+    const [text] = node.children;
+
+    // Browsers would also break a line inside of an arrow.
+    node.children = text.value.split(/(->)/).map((value) =>
+      value === "->"
+        ? { type: "element", tagName: "span", properties: { class: "arrow" }, children: [{ type: "text", value }] }
+        : { type: "text", value },
+    );
+  },
   line(node, number) {
     const text = this.source.split("\n")[number - 1] ?? "";
     const indent = text.length - text.trimStart().length + 4;
